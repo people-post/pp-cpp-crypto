@@ -70,3 +70,5 @@ Testing/
 
 .vendor_import_tmp/
 
+.DS_Store
+
