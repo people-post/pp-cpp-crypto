@@ -5,7 +5,7 @@
 
 #include <cstring>
 
-namespace pp {
+namespace pp::crypto {
 
 static_assert(sizeof(SHA256_CTX) <= HmacSha256::kStateBytes);
 static_assert(alignof(SHA256_CTX) <= 16);
@@ -68,4 +68,4 @@ HmacSha256::Tag HmacSha256::Compute(std::span<const uint8_t> key, std::span<cons
   return HmacSha256(key).Mac(data);
 }
 
-} // namespace pp
+} // namespace pp::crypto

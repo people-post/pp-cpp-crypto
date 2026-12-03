@@ -3,7 +3,7 @@
 
 #include <gtest/gtest.h>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 // The golden vectors of pp-browser's MESH_IDENTITY.md: an existing node keeps its PeerId.
@@ -32,4 +32,4 @@ TEST(PeerIdTest, OnlyAnMlDsa65KeyHasOne) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

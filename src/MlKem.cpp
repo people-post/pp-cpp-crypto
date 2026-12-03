@@ -4,7 +4,7 @@
 
 #include <mlkem_native.h>
 
-namespace pp {
+namespace pp::crypto {
 
 Roe<MlKemKeyPair> MlKem::GenerateKeyPair() {
   EnsureSodiumInit();
@@ -62,4 +62,4 @@ Roe<ByteVector> MlKem::Decapsulate(const ByteVector& private_key, const ByteVect
   return shared_secret;
 }
 
-} // namespace pp
+} // namespace pp::crypto

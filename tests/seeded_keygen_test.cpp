@@ -35,7 +35,7 @@
 #include <string>
 #include <vector>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 using common::ArrayValue;
@@ -267,4 +267,4 @@ TEST(SeededKeygenTest, TheFrozenCiphertextDecapsulates) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

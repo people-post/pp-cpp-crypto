@@ -8,7 +8,7 @@
 #include <array>
 #include <string>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 constexpr size_t kBlake2b256DigestBytes = 32;
@@ -209,4 +209,4 @@ Roe<TypedBlob> DecodeTypedBlob(const BlobKind kind, const std::span<const uint8_
   return out;
 }
 
-} // namespace pp
+} // namespace pp::crypto

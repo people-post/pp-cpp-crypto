@@ -10,7 +10,7 @@
 #include <set>
 #include <utility>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 // SIGNED_FORMATS § 1.3: today's `1`s stay, ids count per kind, sha2-256 is hash 2.
@@ -181,4 +181,4 @@ TEST(AlgIdTest, EncodeRefusesWhatDecodeRefuses) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

@@ -6,7 +6,7 @@
 
 #include <string>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 ByteVector Bytes(const std::string& text) {
@@ -62,4 +62,4 @@ TEST(HmacSha256Test, ACopyMacsTheSame) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

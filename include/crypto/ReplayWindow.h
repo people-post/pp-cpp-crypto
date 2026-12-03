@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <unordered_set>
 
-namespace pp {
+namespace pp::crypto {
 
 /**
  * Replay protection for a stream of sequence numbers that may arrive out of order: each number is accepted once,
@@ -28,4 +28,4 @@ private:
   std::unordered_set<uint64_t> pending_;
 };
 
-} // namespace pp
+} // namespace pp::crypto

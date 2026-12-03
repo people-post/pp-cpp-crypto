@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 
-namespace pp {
+namespace pp::crypto {
 
 /** One-time libsodium init — safe to call repeatedly. */
 void EnsureSodiumInit();
@@ -25,4 +25,4 @@ Roe<ByteVector> Base64UrlDecode(const std::string& encoded);
 /** BLAKE2b-256 of `data` (32 bytes; libsodium's generic hash, no key). */
 ByteVector Blake2b256(const ByteVector& data);
 
-} // namespace pp
+} // namespace pp::crypto

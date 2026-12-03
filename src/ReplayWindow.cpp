@@ -1,6 +1,6 @@
 #include "crypto/ReplayWindow.h"
 
-namespace pp {
+namespace pp::crypto {
 
 ReplayWindow::ReplayWindow(const size_t window_size) : window_size_(window_size) {}
 
@@ -35,4 +35,4 @@ void ReplayWindow::CatchUpTo(const uint64_t seq) {
   }
 }
 
-} // namespace pp
+} // namespace pp::crypto

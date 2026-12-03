@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 TEST(ReplayWindowTest, EachNumberIsAcceptedOnceInOrderOrNot) {
@@ -28,4 +28,4 @@ TEST(ReplayWindowTest, CatchingUpMovesTheMarkAndDropsWhatItPassed) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

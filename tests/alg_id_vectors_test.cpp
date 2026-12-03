@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 using common::ArrayValue;
@@ -281,4 +281,4 @@ TEST(AlgIdVectorsTest, TheCommittedBlobsDecodeAsStated) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

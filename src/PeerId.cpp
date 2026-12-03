@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 constexpr char kBase58Alphabet[] = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
@@ -83,4 +83,4 @@ Roe<std::string> PeerIdFromMlDsaPublicKey(const ByteVector& public_key) {
   return EncodeBase58(multihash);
 }
 
-} // namespace pp
+} // namespace pp::crypto

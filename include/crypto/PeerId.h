@@ -6,7 +6,7 @@
 
 #include <string>
 
-namespace pp {
+namespace pp::crypto {
 
 /**
  * The mesh PeerId of an ML-DSA-65 public key (1952 bytes) — the one derivation for pp-cpp-amp's links,
@@ -26,4 +26,4 @@ namespace pp {
  */
 Roe<std::string> PeerIdFromMlDsaPublicKey(const ByteVector& public_key);
 
-} // namespace pp
+} // namespace pp::crypto

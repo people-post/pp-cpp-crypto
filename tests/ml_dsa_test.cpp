@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 TEST(MlDsaTest, KeygenSignVerify) {
@@ -47,4 +47,4 @@ TEST(MlDsaTest, SeededKeygenIsDeterministic) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 TEST(MlKemTest, RoundTripEncapsulation) {
@@ -40,4 +40,4 @@ TEST(MlKemTest, SeededKeygenIsDeterministic) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto
