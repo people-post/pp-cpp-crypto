@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 TEST(SodiumUtilTest, HexAndBase64RoundTrip) {
@@ -50,4 +50,4 @@ TEST(SodiumUtilTest, Blake2b256OfNothingIsTheKnownVector) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto

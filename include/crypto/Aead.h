@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <span>
 
-namespace pp {
+namespace pp::crypto {
 
 /**
  * XChaCha20-Poly1305 (IETF) authenticated encryption with associated data. A 32-byte key, a 24-byte
@@ -54,4 +54,4 @@ public:
   static Roe<ByteVector> Open(const ByteVector& key, const Sealed& sealed, const ByteVector& aad);
 };
 
-} // namespace pp
+} // namespace pp::crypto

@@ -9,7 +9,7 @@
 #include <span>
 #include <string_view>
 
-namespace pp {
+namespace pp::crypto {
 
 /**
  * The algorithm registry: one byte names an algorithm, counted per kind (pp-browser SIGNED_FORMATS § 1.3, RC020).
@@ -154,4 +154,4 @@ Roe<ByteVector> EncodeTypedBlob(BlobKind kind, uint8_t id, std::span<const uint8
  */
 Roe<TypedBlob> DecodeTypedBlob(BlobKind kind, std::span<const uint8_t> blob);
 
-} // namespace pp
+} // namespace pp::crypto

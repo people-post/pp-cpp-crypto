@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <span>
 
-namespace pp {
+namespace pp::crypto {
 
 /**
  * HMAC-SHA256 under one key. The key's pads are hashed once, at construction, so each Mac() costs two
@@ -38,4 +38,4 @@ private:
   alignas(16) unsigned char outer_[kStateBytes];
 };
 
-} // namespace pp
+} // namespace pp::crypto

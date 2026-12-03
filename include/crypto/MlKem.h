@@ -6,7 +6,7 @@
 
 #include <cstddef>
 
-namespace pp {
+namespace pp::crypto {
 
 /** ML-KEM-768 (FIPS 203) via vendored mlkem-native. */
 inline constexpr size_t kMlKem768PublicKeyBytes = 1184;
@@ -35,4 +35,4 @@ public:
   static Roe<ByteVector> Decapsulate(const ByteVector& private_key, const ByteVector& ciphertext);
 };
 
-} // namespace pp
+} // namespace pp::crypto

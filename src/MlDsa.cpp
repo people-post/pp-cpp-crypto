@@ -4,7 +4,7 @@
 
 #include <mldsa_native.h>
 
-namespace pp {
+namespace pp::crypto {
 
 Roe<MlDsaKeyPair> MlDsa::GenerateKeyPair() {
   EnsureSodiumInit();
@@ -58,4 +58,4 @@ Roe<bool> MlDsa::Verify(const ByteVector& public_key, const ByteVector& message,
   return false;
 }
 
-} // namespace pp
+} // namespace pp::crypto

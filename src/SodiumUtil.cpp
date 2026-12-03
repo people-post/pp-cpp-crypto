@@ -6,7 +6,7 @@
 
 #include <cctype>
 
-namespace pp {
+namespace pp::crypto {
 
 namespace {
 
@@ -117,4 +117,4 @@ ByteVector Blake2b256(const ByteVector& data) {
   return hash;
 }
 
-} // namespace pp
+} // namespace pp::crypto

@@ -6,7 +6,7 @@
 
 #include <cstddef>
 
-namespace pp {
+namespace pp::crypto {
 
 /** ML-DSA-65 (FIPS 204) via vendored mldsa-native. */
 inline constexpr size_t kMlDsa65PublicKeyBytes = 1952;
@@ -30,4 +30,4 @@ public:
   static Roe<bool> Verify(const ByteVector& public_key, const ByteVector& message, const ByteVector& signature);
 };
 
-} // namespace pp
+} // namespace pp::crypto

@@ -6,7 +6,7 @@
 #include <openssl/mem.h>
 #include <sodium.h>
 
-namespace pp {
+namespace pp::crypto {
 
 static_assert(XChaCha20Poly1305::kKeyBytes == crypto_aead_xchacha20poly1305_ietf_KEYBYTES);
 static_assert(XChaCha20Poly1305::kNonceBytes == crypto_aead_xchacha20poly1305_ietf_NPUBBYTES);
@@ -120,4 +120,4 @@ Roe<ByteVector> XChaCha20Poly1305::Open(const ByteVector& key, const Sealed& sea
   return plaintext;
 }
 
-} // namespace pp
+} // namespace pp::crypto

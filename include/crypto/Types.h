@@ -3,8 +3,8 @@
 #include <cstdint>
 #include <vector>
 
-namespace pp {
+namespace pp::crypto {
 
 using ByteVector = std::vector<uint8_t>;
 
-} // namespace pp
+} // namespace pp::crypto

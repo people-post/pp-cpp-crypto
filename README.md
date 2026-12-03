@@ -1,6 +1,6 @@
 # pp-cpp-crypto
 
-Shared C++ crypto for People Post apps (`namespace pp`).
+Shared C++ crypto for People Post apps (`namespace pp::crypto`, since `v2.0.0`; CS002).
 
 ## Contents
 
@@ -8,12 +8,12 @@ Shared C++ crypto for People Post apps (`namespace pp`).
 - Vendored lean **BoringSSL** (CMake targets `crypto` / `ssl`, headers in `PP_CRYPTO_BORINGSSL_INCLUDE_DIR`): the AEAD
   engine, and TLS for consumers that want it. Windows x86 builds need NASM for its assembly
 - Lean **mlkem-native** (ML-KEM-768) and **mldsa-native** (ML-DSA-65) — CMake targets `mlkem_native` / `mldsa_native`
-- Thin C++ wrappers: `pp::MlDsa`, `pp::MlKem`, `pp::XChaCha20Poly1305` (AEAD over BoringSSL, libsodium-compatible bytes; `SealInto` / `OpenInto` for
-  allocation-free packets), `pp::EnsureSodiumInit`, hex / base64 /
-  base64url helpers, `pp::Blake2b256`
-- `pp::HmacSha256`: HMAC-SHA256 under one key with its pads hashed once (BoringSSL; libsodium-compatible tags)
-- `pp::ReplayWindow`: replay protection for out-of-order sequence numbers
-- `pp::PeerIdFromMlDsaPublicKey`: the mesh PeerId of an ML-DSA-65 key (byte layout and golden vectors in `crypto/PeerId.h`)
+- Thin C++ wrappers: `pp::crypto::MlDsa`, `pp::crypto::MlKem`, `pp::crypto::XChaCha20Poly1305` (AEAD over BoringSSL, libsodium-compatible bytes; `SealInto` / `OpenInto` for
+  allocation-free packets), `pp::crypto::EnsureSodiumInit`, hex / base64 /
+  base64url helpers, `pp::crypto::Blake2b256`
+- `pp::crypto::HmacSha256`: HMAC-SHA256 under one key with its pads hashed once (BoringSSL; libsodium-compatible tags)
+- `pp::crypto::ReplayWindow`: replay protection for out-of-order sequence numbers
+- `pp::crypto::PeerIdFromMlDsaPublicKey`: the mesh PeerId of an ML-DSA-65 key (byte layout and golden vectors in `crypto/PeerId.h`)
 - `crypto/AlgId.h`: the algorithm registry (ids per kind: signature `ml-dsa-65` 1, KEM `ml-kem-768` 1, AEAD
   `xchacha20-poly1305` 1, hash `blake2b-256` 1 / `sha2-256` 2, KDF `hkdf-sha256` 1; 0 is invalid) with each id's sizes, and
   typed blobs (`u8 id ‖ body`: `EncodeTypedBlob` / `DecodeTypedBlob`; a nonzero unknown id — "update needed" — told

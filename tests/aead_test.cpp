@@ -6,7 +6,7 @@
 
 #include <cstdint>
 
-namespace pp {
+namespace pp::crypto {
 namespace {
 
 const ByteVector kKey(XChaCha20Poly1305::kKeyBytes, 0x11);
@@ -126,4 +126,4 @@ TEST(XChaCha20Poly1305Test, IntoRefusesShortBuffersAndAlteredBytes) {
 }
 
 } // namespace
-} // namespace pp
+} // namespace pp::crypto
