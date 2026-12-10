@@ -30,7 +30,7 @@ TEST(XChaCha20Poly1305Test, RoundTripsAndAuthenticatesTheAad) {
 }
 
 // A known answer: the same key, nonce, plaintext and aad seal to the same bytes on every build — the
-// ciphertext is on the wire (pp-browser's messages and media frames). Cross-checked with PyNaCl.
+// ciphertext is on the wire (an app's messages and media frames). Cross-checked with PyNaCl.
 TEST(XChaCha20Poly1305Test, KnownAnswer) {
   const ByteVector nonce(XChaCha20Poly1305::kNonceBytes, 0x22);
   auto sealed = XChaCha20Poly1305::Seal(kKey, ByteVector{0x01, 0x02, 0x03}, ByteVector{0x04}, nonce);

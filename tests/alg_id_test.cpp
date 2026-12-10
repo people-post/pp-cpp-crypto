@@ -13,7 +13,7 @@
 namespace pp::crypto {
 namespace {
 
-// SIGNED_FORMATS § 1.3: today's `1`s stay, ids count per kind, sha2-256 is hash 2.
+// The registry's design: today's `1`s stay, ids count per kind, sha2-256 is hash 2.
 TEST(AlgIdTest, TheRegistryIsTheDesignsTable) {
   struct Row {
     AlgKind kind;

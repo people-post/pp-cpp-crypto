@@ -6,7 +6,7 @@
 namespace pp::crypto {
 namespace {
 
-// The golden vectors of pp-browser's MESH_IDENTITY.md: an existing node keeps its PeerId.
+// PeerId golden vectors: an existing node keeps its PeerId.
 TEST(PeerIdTest, GoldenMlDsa65Vectors) {
   auto id42 = PeerIdFromMlDsaPublicKey(ByteVector(kMlDsa65PublicKeyBytes, 0x42));
   ASSERT_TRUE(static_cast<bool>(id42)) << id42.error().message;

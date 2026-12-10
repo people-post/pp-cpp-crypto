@@ -12,7 +12,7 @@
 namespace pp::crypto {
 
 /**
- * The algorithm registry: one byte names an algorithm, counted per kind (pp-browser SIGNED_FORMATS § 1.3, RC020).
+ * The algorithm registry: one byte names an algorithm, counted per kind.
  * A field always holds one kind, so the same id means different algorithms in different kinds; `1` is the value
  * every field already carries. `0` is invalid in every kind. Names are the strings written wherever a name is.
  *
@@ -118,8 +118,7 @@ size_t TypedBlobBodyBytes(BlobKind kind, const AlgInfo& alg);
 
 /**
  * Error codes of a typed-blob decode, in `Error::code` with `Error::category == kAlgIdErrorCategory`. The split is the
- * receiver's (SIGNED_FORMATS § 1.1): an unknown algorithm is "update needed" (step 3), anything else malformed
- * (step 2) — never a forgery.
+ * receiver's: an unknown algorithm is "update needed", anything else malformed — never a forgery.
  */
 inline constexpr int32_t kAlgIdErrorCategory = 0x616c67; // "alg"
 enum class TypedBlobError : int32_t {
