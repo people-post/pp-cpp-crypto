@@ -9,8 +9,8 @@
 namespace pp::crypto {
 
 /**
- * The mesh PeerId of an ML-DSA-65 public key (1952 bytes) — the one derivation for pp-cpp-amp's links,
- * pp-browser and pp-ledger. libp2p's shape, frozen: PeerIds are on the wire and stored everywhere, so
+ * The mesh PeerId of an ML-DSA-65 public key (1952 bytes) — the one derivation for every link, app and
+ * service that names a peer. libp2p's shape, frozen: PeerIds are on the wire and stored everywhere, so
  * any change renames every node.
  *
  * 1. The key in libp2p's `PublicKey { KeyType Type = 1; bytes Data = 2; }`, encoded by hand:

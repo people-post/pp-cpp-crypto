@@ -1,6 +1,6 @@
-// Seeded-keygen goldens (pp-browser INVENTORY F3, SIGNED_FORMATS § 6 "Seeded keygen"): fixed seeds give fixed keys.
-// pp-browser derives its account, device and locker keys from seeds (the recovery phrase, PP_NODE_IDENTITY_SEED) and
-// the relay its operator, transport and signing keys, so a library update that changed seeded keygen would silently
+// Seeded-keygen goldens: fixed seeds give fixed keys.
+// An app derives its account, device and locker keys from seeds (the recovery phrase, a node's identity seed) and
+// a relay its operator, transport and signing keys, so a library update that changed seeded keygen would silently
 // re-key every recovered identity: a new Account ID and PeerId for the same phrase. Frozen here, in
 // pp-specs' vectors/seeded_keygen_vectors.json:
 //
@@ -8,9 +8,9 @@
 //  - a frozen ML-DSA-65 signature (signing is hedged, so it is frozen whole) that must verify under its seeded key;
 //  - a frozen ML-KEM-768 ciphertext that must decapsulate, under its seeded key, to the frozen shared secret.
 //
-// The seeds are fixed test seeds (the HKDF from a phrase to them is pp-browser's): operators 0x01…, 0x02…, 0x03… as
+// The seeds are fixed test seeds (the HKDF from a phrase to them is the app's): operators 0x01…, 0x02…, 0x03… as
 // relay_certificate_vectors.json; relays a and b 0x07…, 0x08…, account 0x09… (KEM 0x0a…) and device 0x0b… (KEM
-// 0x0c…) as pp-browser's relay_sign_vectors.json; locker 0x0d… and the relay's signing key 0x0e… (new); and one
+// 0x0c…) as relay_sign_vectors.json; locker 0x0d… and a relay's signing key 0x0e… (new); and one
 // counting seed (00 01 02 …) per algorithm, which a byte-order change would move.
 //
 // The key rows must never change. PP_WRITE_SEEDED_KEYGEN_VECTORS=<path> writes a fresh file (a new signature and

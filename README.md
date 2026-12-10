@@ -26,7 +26,7 @@ In [pp-specs](https://github.com/people-post/pp-specs/blob/main/vectors/README.m
 by the test here (`PP_WRITE_<NAME>_VECTORS=<path>`), added to pp-specs by pull request, and the pin moved.
 
 - `alg_id_vectors.json`: the registry and typed blobs of every kind (accepted, unknown nonzero id,
-  malformed including id 0), read by pp-browser and the relay. Deterministic: the test rebuilds it and compares; `PP_WRITE_ALG_ID_VECTORS=<path>`
+  malformed including id 0), read by every other implementation of the registry. Deterministic: the test rebuilds it and compares; `PP_WRITE_ALG_ID_VECTORS=<path>`
   writes it (a new id only — ids never change).
 - `seeded_keygen_vectors.json`: seeded ML-DSA-65 / ML-KEM-768 keygen goldens (key hashes and PeerIds from
   fixed seeds, a frozen signature that must verify, a frozen ciphertext that must decapsulate). They guard identity
@@ -65,7 +65,9 @@ target_link_libraries(your_target PUBLIC pp_crypto)
 
 For a local sibling checkout (e.g. `../pp-cpp-crypto`), pass `-DPP_CPP_CRYPTO_SOURCE_DIR=...` from the consumer.
 
-Release flow: land on `main` (the only branch; there is no `develop`) → tag `vX.Y.Z` on `main`.
+Release flow: land on `main` (the only branch; there is no `develop`) → tag `vX.Y.Z` on `main`. A release bumps the
+version as the last commit of the feature PR (`release: vX.Y.Z` or `chore: vX.Y.Z`), not in a separate PR; the merge
+commit is tagged `vX.Y.Z` once every check of the PR has passed.
 
 ## Re-import vendors
 

@@ -1,6 +1,6 @@
-// Frozen typed-blob vectors (pp-browser SIGNED_FORMATS § 6, "Typed blobs"): the algorithm registry with each id's
+// Frozen typed-blob vectors (pp-specs' vectors/alg_id_vectors.json): the algorithm registry with each id's
 // sizes, and typed blobs of every blob kind — accepted, unknown algorithm (unassigned ids) and malformed (id 0 too). The
-// file is read here and copied byte for byte into pp-browser and the relay (`crypto/alg-id.ts`), which read it alike.
+// file is read here and by every other implementation of the registry, which reads it alike.
 // Everything in it is deterministic, so the committed file must equal what this test builds;
 // PP_WRITE_ALG_ID_VECTORS=<path> writes it (only with a registry change, which is a new id, never a changed one).
 
