@@ -40,30 +40,24 @@ Product wire formats (e.g. `account:` IDs, `key_init` base64) stay in consuming 
 ## Build
 
 ```bash
-cmake -S . -B build -DPP_CRYPTO_BUILD_TESTS=ON
+cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-CI builds and tests on Ubuntu 24.04, Windows 2022, and macOS 14 for every PR to `main`.
+As the top-level project it builds its tests (`PP_CRYPTO_BUILD_TESTS`). It builds against pp-cpp-common, and its
+tests against pp-cpp-third-party's googletest and pp-specs' vectors, each at the pin in
+[`cmake/PpPins.cmake`](cmake/PpPins.cmake) (`-D<PREFIX>_SOURCE_DIR=<checkout>` or `-DPP_SIBLINGS_DIR=..` for local
+ones). [`cmake/PpFetchPin.cmake`](cmake/PpFetchPin.cmake) is pp-cpp-common's file, checked in CI.
 
-## Consume (FetchContent)
+CI builds and tests on Ubuntu 24.04, Windows 2022 and macOS, and builds a consumer
+([`cmake/consumers/basic`](cmake/consumers/basic/CMakeLists.txt)).
 
-Pin a **release tag cut from `main`** (do not track floating branch tips such as `main`):
+## Consume
 
-```cmake
-include(FetchContent)
-FetchContent_Declare(
-  pp_cpp_crypto
-  GIT_REPOSITORY https://github.com/people-post/pp-cpp-crypto.git
-  GIT_TAG v1.0.0
-)
-FetchContent_MakeAvailable(pp_cpp_crypto)
-target_link_libraries(your_target PUBLIC pp_crypto)
-# C APIs / targets also available: sodium, mldsa_native, mlkem_native
-```
-
-For a local sibling checkout (e.g. `../pp-cpp-crypto`), pass `-DPP_CPP_CRYPTO_SOURCE_DIR=...` from the consumer.
+Add the repository's root at a release tag cut from `main`, and link `pp::crypto` (the C libraries' targets `sodium`,
+`mldsa_native` and `mlkem_native` are there too). [docs/BUILD.md](docs/BUILD.md#inside-another-project) has the
+snippet and what a consumer needs; inside another project its tests stay off.
 
 Release flow: land on `main` (the only branch; there is no `develop`) → tag `vX.Y.Z` on `main`. A release bumps the
 version as the last commit of the feature PR (`release: vX.Y.Z` or `chore: vX.Y.Z`), not in a separate PR; the merge
