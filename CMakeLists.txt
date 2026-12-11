@@ -1,28 +1,57 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-crypto VERSION 2.0.0 LANGUAGES C CXX)
+project(pp-cpp-crypto VERSION 2.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-option(PP_CRYPTO_BUILD_TESTS "Build pp-cpp-crypto unit tests" OFF)
+# Tests are this repository's own CI's: on as the top-level project, off inside another project's build (pp-specs
+# cpp-source-layout CS014).
+option(PP_CRYPTO_BUILD_TESTS "Build pp-cpp-crypto unit tests" ${PROJECT_IS_TOP_LEVEL})
 
 set(PP_CRYPTO_THIRD_PARTY_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
 
-# --- Vendored natives (idempotent when a parent already defined the target) ---
+# The repositories it builds against, at their pins. By path: a consumer's own PpPins on the module path is not this one.
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/PpPins.cmake")
 
-if(NOT TARGET sodium)
-  set(SODIUM_MINIMAL OFF CACHE BOOL "" FORCE)
+# The vendored libraries' own options are plain variables here, which their option() and set(CACHE) honour.
+set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
+
+# --- Vendored natives: this repository's own (CS020), added once ---
+# libsodium, ML-KEM, ML-DSA and BoringSSL are part of this library's job and built the way it needs them, so a target
+# of the same name from another copy is refused rather than used (CS015): it may be another version, or another build
+# (BoringSSL, not OpenSSL). A second add of this tree (the same sources) reuses the targets.
+function(pp_crypto_own_target target dir out)
+  set(${out} FALSE PARENT_SCOPE)
+  if(TARGET ${target})
+    get_target_property(_src ${target} SOURCE_DIR)
+    cmake_path(IS_PREFIX dir "${_src}" NORMALIZE _ours)
+    if(NOT _ours)
+      message(FATAL_ERROR "pp-cpp-crypto: the build already has a target '${target}' (from ${_src}), not this "
+                          "repository's ${dir}. pp-cpp-crypto builds its own; remove the other copy, or add "
+                          "pp-cpp-crypto in its place.")
+    endif()
+    set(${out} TRUE PARENT_SCOPE)
+  endif()
+endfunction()
+
+pp_crypto_own_target(sodium "${PP_CRYPTO_THIRD_PARTY_DIR}/libsodium" _have)
+if(NOT _have)
+  set(SODIUM_MINIMAL OFF)
   add_subdirectory("${PP_CRYPTO_THIRD_PARTY_DIR}/libsodium"
                    "${CMAKE_CURRENT_BINARY_DIR}/third_party/libsodium" EXCLUDE_FROM_ALL)
 endif()
 
-if(NOT TARGET mlkem_native)
+pp_crypto_own_target(mlkem_native "${PP_CRYPTO_THIRD_PARTY_DIR}/mlkem-native" _have)
+if(NOT _have)
   add_subdirectory("${PP_CRYPTO_THIRD_PARTY_DIR}/mlkem-native"
                    "${CMAKE_CURRENT_BINARY_DIR}/third_party/mlkem-native" EXCLUDE_FROM_ALL)
 endif()
 
-if(NOT TARGET mldsa_native)
+pp_crypto_own_target(mldsa_native "${PP_CRYPTO_THIRD_PARTY_DIR}/mldsa-native" _have)
+if(NOT _have)
   add_subdirectory("${PP_CRYPTO_THIRD_PARTY_DIR}/mldsa-native"
                    "${CMAKE_CURRENT_BINARY_DIR}/third_party/mldsa-native" EXCLUDE_FROM_ALL)
 endif()
@@ -51,25 +80,15 @@ function(pp_crypto_add_boringssl)
       CACHE INTERNAL "BoringSSL public headers (targets crypto / ssl)")
 endfunction()
 
-if(NOT TARGET crypto)
+pp_crypto_own_target(crypto "${PP_CRYPTO_THIRD_PARTY_DIR}/boringssl" _have)
+if(NOT _have)
   pp_crypto_add_boringssl()
 endif()
 
-# --- pp_common (Error / Roe) ---
+# --- pp_common (Error / Roe), at its pin ---
 
 if(NOT TARGET pp_common)
-  include(FetchContent)
-  set(PP_CPP_COMMON_GIT_REPOSITORY "https://github.com/people-post/pp-cpp-common.git"
-    CACHE STRING "Git remote for pp-cpp-common")
-  set(PP_CPP_COMMON_GIT_TAG "v1.4.0"
-    CACHE STRING "Release tag on pp-cpp-common main")
-  set(PP_COMMON_BUILD_TESTS OFF CACHE BOOL "Build pp-cpp-common tests" FORCE)
-  FetchContent_Declare(
-    pp_cpp_common
-    GIT_REPOSITORY ${PP_CPP_COMMON_GIT_REPOSITORY}
-    GIT_TAG ${PP_CPP_COMMON_GIT_TAG}
-  )
-  FetchContent_MakeAvailable(pp_cpp_common)
+  pp_pin_make_available(pp-cpp-common)
 endif()
 
 if(NOT TARGET pp_common)
@@ -112,15 +131,11 @@ endif()
 
 if(PP_CRYPTO_BUILD_TESTS)
   enable_testing()
-  include(FetchContent)
-  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-  FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG v1.14.0
-  )
-  FetchContent_MakeAvailable(googletest)
-  include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PpSpecs.cmake)
+  # googletest is pp-cpp-third-party's (CS020); a build that already has one keeps it.
+  if(NOT TARGET GTest::gtest)
+    pp_pin_make_available(pp-cpp-third-party)
+  endif()
+  include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/PpSpecs.cmake")
 
   add_executable(pp_crypto_test
     tests/aead_test.cpp
