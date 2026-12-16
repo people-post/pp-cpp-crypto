@@ -2,24 +2,73 @@
   "libsodium": {
     "repository": "https://github.com/jedisct1/libsodium.git",
     "tag": "1.0.20-RELEASE",
-    "commit": "9511c982fb1d046470a8b42aa36556cdb7da15de"
+    "commit": "9511c982fb1d046470a8b42aa36556cdb7da15de",
+    "name": "libsodium",
+    "version": "1.0.20",
+    "spdx": "ISC",
+    "shipped": true,
+    "licence_files": [
+      "third_party/libsodium/LICENSE"
+    ]
   },
   "mlkem-native": {
     "repository": "https://github.com/pq-code-package/mlkem-native.git",
     "tag": "v2.0.0",
     "commit": "d1b2fe782888bdb761a50336012923180be7f502",
-    "notes": "Vendored lean mlkem/ tree (C backend, ML-KEM-768); see README.pp-cpp-crypto.md"
+    "notes": "Vendored lean mlkem/ tree (C backend, ML-KEM-768); see README.pp-cpp-crypto.md",
+    "name": "mlkem-native",
+    "version": "2.0.0",
+    "spdx": "Apache-2.0 OR ISC OR MIT",
+    "shipped": true,
+    "licence_files": [
+      "third_party/mlkem-native/LICENSE"
+    ]
   },
   "mldsa-native": {
     "repository": "https://github.com/pq-code-package/mldsa-native.git",
     "tag": "v2.0.0",
     "commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
-    "notes": "Vendored lean mldsa/ tree (C backend, ML-DSA-65); see README.pp-cpp-crypto.md"
+    "notes": "Vendored lean mldsa/ tree (C backend, ML-DSA-65); see README.pp-cpp-crypto.md",
+    "name": "mldsa-native",
+    "version": "2.0.0",
+    "spdx": "Apache-2.0 OR ISC OR MIT",
+    "shipped": true,
+    "licence_files": [
+      "third_party/mldsa-native/LICENSE"
+    ]
   },
   "boringssl": {
     "repository": "https://github.com/google/boringssl.git",
     "tag": "0.20261105.0",
     "commit": "3dc4b63808921e914a3fb1fa61869abc3938781b",
-    "notes": "Vendored lean tree (library sources only, INSTALL_ENABLED made overridable); see README.pp-cpp-crypto.md"
+    "notes": "Vendored lean tree (library sources only, INSTALL_ENABLED made overridable); see README.pp-cpp-crypto.md",
+    "name": "BoringSSL",
+    "version": "0.20261105.0",
+    "spdx": "Apache-2.0",
+    "shipped": true,
+    "licence_files": [
+      "third_party/boringssl/LICENSE"
+    ]
+  },
+  "fiat-crypto": {
+    "name": "fiat-crypto (in BoringSSL)",
+    "version": "as BoringSSL 0.20261105.0 carries it",
+    "path": "third_party/boringssl/third_party/fiat",
+    "repository": "https://github.com/mit-plv/fiat-crypto",
+    "spdx": "Apache-2.0",
+    "shipped": true,
+    "licence_files": [
+      "third_party/boringssl/third_party/fiat/LICENSE",
+      "third_party/boringssl/third_party/fiat/AUTHORS"
+    ]
+  },
+  "googletest": {
+    "name": "GoogleTest",
+    "version": "1.14.0",
+    "tag": "v1.14.0",
+    "spdx": "BSD-3-Clause",
+    "shipped": false,
+    "fetched_in": "cmake/consumers/basic/CMakeLists.txt",
+    "source": "https://github.com/google/googletest"
   }
 }

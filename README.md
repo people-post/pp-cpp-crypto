@@ -69,6 +69,11 @@ commit is tagged `vX.Y.Z` once every check of the PR has passed.
 ./scripts/vendor_import.sh
 ```
 
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists what is vendored, with each component's licence and what pp
+changed; a re-import that moves a version updates `third_party/UPSTREAM.json` and the notices in the same PR, and
+`scripts/check_third_party_notices.py` (pp-cpp-common's canonical check) fails until they agree (pp-specs
+cpp-source-layout CS023).
+
 ## Formatting
 
 Every first-party C/C++ source is formatted with [`.clang-format`](.clang-format) by exactly clang-format 23.1.5 (`pip install clang-format==23.1.5`; other versions format differently). Run `./scripts/check_format.sh --fix` before committing; CI fails on an unformatted file. Vendored code is left as it came.
