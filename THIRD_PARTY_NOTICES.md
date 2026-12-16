@@ -45,7 +45,7 @@ folders. GoogleTest for this repository's own tests comes from pp-cpp-third-part
 
 - **Version:** 2.0.0 (tag `v2.0.0`, commit `d1b2fe782888bdb761a50336012923180be7f502`)
 - **Source:** https://github.com/pq-code-package/mlkem-native
-- **Licence:** `Apache-2.0 OR ISC OR MIT` (the library code (`mlkem/`) is offered under Apache-2.0, ISC or MIT; the choice is pending)
+- **Licence:** `MIT` (the library code (`mlkem/`) is offered under Apache-2.0, ISC or MIT; MIT chosen (2026-12-16))
 - **In this repository:** `third_party/mlkem-native`
 - **Changed by pp:** a lean copy (the C backend, ML-KEM-768). `vendor_import.sh` sets `MLK_CONFIG_CUSTOM_RANDOMBYTES` in `mlkem_native_config.h` to libsodium's `randombytes_buf`; pp added its own `CMakeLists.txt` (`README.pp-cpp-crypto.md`).
 
@@ -370,7 +370,7 @@ Apache-2.0 license
 
 - **Version:** 2.0.0 (tag `v2.0.0`, commit `834a90d5e846ffa1e1611bd24e160bb2e9b86d35`)
 - **Source:** https://github.com/pq-code-package/mldsa-native
-- **Licence:** `Apache-2.0 OR ISC OR MIT` (the library code (`mldsa/`) is offered under Apache-2.0, ISC or MIT; the choice is pending)
+- **Licence:** `MIT` (the library code (`mldsa/`) is offered under Apache-2.0, ISC or MIT; MIT chosen (2026-12-16))
 - **In this repository:** `third_party/mldsa-native`
 - **Changed by pp:** a lean copy (the C backend, ML-DSA-65). `vendor_import.sh` sets `MLD_CONFIG_CUSTOM_RANDOMBYTES` in `mldsa_native_config.h` to libsodium's `randombytes_buf`; pp added its own `CMakeLists.txt` (`README.pp-cpp-crypto.md`).
 

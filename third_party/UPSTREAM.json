@@ -18,7 +18,7 @@
     "notes": "Vendored lean mlkem/ tree (C backend, ML-KEM-768); see README.pp-cpp-crypto.md",
     "name": "mlkem-native",
     "version": "2.0.0",
-    "spdx": "Apache-2.0 OR ISC OR MIT",
+    "spdx": "MIT",
     "shipped": true,
     "licence_files": [
       "third_party/mlkem-native/LICENSE"
@@ -31,7 +31,7 @@
     "notes": "Vendored lean mldsa/ tree (C backend, ML-DSA-65); see README.pp-cpp-crypto.md",
     "name": "mldsa-native",
     "version": "2.0.0",
-    "spdx": "Apache-2.0 OR ISC OR MIT",
+    "spdx": "MIT",
     "shipped": true,
     "licence_files": [
       "third_party/mldsa-native/LICENSE"
