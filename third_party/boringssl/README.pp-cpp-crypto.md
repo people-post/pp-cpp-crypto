@@ -7,6 +7,10 @@ A lean tree: the files `gen/sources.json` lists for the library targets (`bcm`, 
 test vectors are left upstream, so the tree only configures with `BUILD_TESTING` off — `pp_crypto_add_boringssl()`
 in the top-level `CMakeLists.txt` sets that for this directory alone.
 
+Licences: BoringSSL's own is `LICENSE` (Apache-2.0). The code it takes from fiat-crypto keeps fiat's licence and
+authors list, `third_party/fiat/LICENSE` (Apache-2.0) and `third_party/fiat/AUTHORS`; the import copies the licence
+files of every upstream `third_party/` project whose code it takes.
+
 pp-cpp-crypto uses it for `pp::XChaCha20Poly1305`: the fused ChaCha20-Poly1305 assembly seals about 2.6× faster
 than libsodium on x86-64. Consumers also get the `crypto` and `ssl` targets for TLS (pp-browser's curl).
 

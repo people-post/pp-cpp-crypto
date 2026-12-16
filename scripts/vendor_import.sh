@@ -226,6 +226,11 @@ sources = json.loads((src / "gen/sources.json").read_text())
 for target in targets:
     for paths in sources[target].values():
         files.update(paths)
+# Code taken from upstream's own third_party/<project>/ keeps that project's licence and authors list.
+for project in sorted({Path(rel).parts[1] for rel in files if Path(rel).parts[0] == "third_party"}):
+    for p in sorted((src / "third_party" / project).iterdir()):
+        if p.is_file() and p.name.split(".")[0] in ("LICENSE", "COPYING", "NOTICE", "AUTHORS"):
+            files.add(str(p.relative_to(src)))
 for rel in sorted(files):
     out = dest / rel
     out.parent.mkdir(parents=True, exist_ok=True)
