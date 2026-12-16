@@ -28,6 +28,7 @@ are pinned in `cmake/PpPins.cmake`; `cmake/PpFetchPin.cmake` is pp-cpp-common's 
 ```bash
 cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
 ./scripts/check_format.sh                  # clang-format 23.1.5; --fix to format
+python3 scripts/check_third_party_notices.py   # THIRD_PARTY_NOTICES.md in step with third_party/UPSTREAM.json
 ./scripts/check_common_cmake_copies.sh     # PpFetchPin.cmake matches pp-cpp-common at its pin
 ```
 

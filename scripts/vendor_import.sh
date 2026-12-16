@@ -254,7 +254,13 @@ old = "set(INSTALL_ENABLED 1)\n"
 new = "if(NOT DEFINED INSTALL_ENABLED)  # pp-cpp-crypto: the consumer may turn installs off\n  set(INSTALL_ENABLED 1)\nendif()\n"
 if text.count(old) != 1:
     raise SystemExit("boringssl: INSTALL_ENABLED line not found once")
-path.write_text(text.replace(old, new))
+# Apache-2.0 4(b): a changed file says so.
+licence_end = "# limitations under the License.\n"
+mark = ("# Changed by People Post (pp-cpp-crypto): INSTALL_ENABLED is a default the caller may override\n"
+        "# (third_party/boringssl/README.pp-cpp-crypto.md).\n")
+if text.count(licence_end) != 1:
+    raise SystemExit("boringssl: licence header end not found once")
+path.write_text(text.replace(old, new).replace(licence_end, licence_end + "#\n" + mark))
 print("patched boringssl INSTALL_ENABLED")
 PY
 
