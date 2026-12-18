@@ -106,6 +106,7 @@ add_library(pp_crypto STATIC
   src/MlKem.cpp
   src/PeerId.cpp
   src/ReplayWindow.cpp
+  src/Sha256.cpp
 )
 add_library(pp::crypto ALIAS pp_crypto)
 
@@ -147,6 +148,7 @@ if(PP_CRYPTO_BUILD_TESTS)
     tests/peer_id_test.cpp
     tests/replay_window_test.cpp
     tests/seeded_keygen_test.cpp
+    tests/sha256_test.cpp
     tests/sodium_util_test.cpp)
   # Frozen vector files, in pp-specs; PP_WRITE_ALG_ID_VECTORS / PP_WRITE_SEEDED_KEYGEN_VECTORS=<path> write fresh ones,
   # for a pp-specs pull request.
