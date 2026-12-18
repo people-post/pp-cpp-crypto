@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-crypto VERSION 2.1.2 LANGUAGES C CXX)
+project(pp-cpp-crypto VERSION 2.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -106,6 +106,7 @@ add_library(pp_crypto STATIC
   src/MlKem.cpp
   src/PeerId.cpp
   src/ReplayWindow.cpp
+  src/Sha256.cpp
 )
 add_library(pp::crypto ALIAS pp_crypto)
 
@@ -147,6 +148,7 @@ if(PP_CRYPTO_BUILD_TESTS)
     tests/peer_id_test.cpp
     tests/replay_window_test.cpp
     tests/seeded_keygen_test.cpp
+    tests/sha256_test.cpp
     tests/sodium_util_test.cpp)
   # Frozen vector files, in pp-specs; PP_WRITE_ALG_ID_VECTORS / PP_WRITE_SEEDED_KEYGEN_VECTORS=<path> write fresh ones,
   # for a pp-specs pull request.
