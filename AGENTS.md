@@ -8,8 +8,8 @@ what is specific to this repository.
 pp's cryptography (`pp::crypto`, headers under `include/crypto/`): vendored libsodium, a lean BoringSSL (the AEAD engine
 and TLS), ML-KEM-768 and ML-DSA-65 (mlkem-native, mldsa-native), and thin C++ wrappers over them: the AEAD, HMAC, HKDF,
 BLAKE2b, encodings, the replay window, the mesh PeerId of a key, and the algorithm registry (`crypto/AlgId.h`) with its
-typed blobs. Product wire formats (account ids, key exchange messages) are not here; they live with the products that
-define them.
+typed blobs. Secret bytes are held in `SecretBytes` / `SecretArray<N>` (`crypto/Secret.h`, `docs/SECRETS.md`). Product
+wire formats (account ids, key exchange messages) are not here; they live with the products that define them.
 
 ## What it builds on
 

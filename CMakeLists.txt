@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-crypto VERSION 2.3.0 LANGUAGES C CXX)
+project(pp-cpp-crypto VERSION 2.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -107,6 +107,7 @@ add_library(pp_crypto STATIC
   src/MlKem.cpp
   src/PeerId.cpp
   src/ReplayWindow.cpp
+  src/Secret.cpp
   src/Sha256.cpp
 )
 add_library(pp::crypto ALIAS pp_crypto)
@@ -149,6 +150,8 @@ if(PP_CRYPTO_BUILD_TESTS)
     tests/ml_kem_test.cpp
     tests/peer_id_test.cpp
     tests/replay_window_test.cpp
+    tests/secret_test.cpp
+    tests/secret_wipe_test.cpp
     tests/seeded_keygen_test.cpp
     tests/sha256_test.cpp
     tests/sodium_util_test.cpp)
