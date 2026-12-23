@@ -13,6 +13,9 @@ Shared C++ crypto for People Post apps (`namespace pp::crypto`, since `v2.0.0`; 
   base64url helpers, `pp::crypto::Blake2b256`
 - `pp::crypto::HmacSha256`: HMAC-SHA256 under one key with its pads hashed once (BoringSSL; libsodium-compatible tags)
 - `pp::crypto::HkdfSha256`: HKDF-SHA256 (RFC 5869) into a buffer the caller owns (BoringSSL; libsodium's bytes)
+- `pp::crypto::SecretBytes` / `SecretArray<N>`: secret bytes that are wiped when destroyed, assigned or moved
+  from, have no unset or default value, and have one way out (`View()`) and one way to copy; plus `WipeBytes` /
+  `WipeWhole` (`docs/SECRETS.md`)
 - `pp::crypto::Sha256`: SHA-256 fed in pieces, over BoringSSL (the CPU's SHA extensions where it has them; libsodium's digests, several times faster)
 - `pp::crypto::ReplayWindow`: replay protection for out-of-order sequence numbers
 - `pp::crypto::PeerIdFromMlDsaPublicKey`: the mesh PeerId of an ML-DSA-65 key (byte layout and golden vectors in `crypto/PeerId.h`)

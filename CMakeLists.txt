@@ -107,6 +107,7 @@ add_library(pp_crypto STATIC
   src/MlKem.cpp
   src/PeerId.cpp
   src/ReplayWindow.cpp
+  src/Secret.cpp
   src/Sha256.cpp
 )
 add_library(pp::crypto ALIAS pp_crypto)
@@ -149,6 +150,8 @@ if(PP_CRYPTO_BUILD_TESTS)
     tests/ml_kem_test.cpp
     tests/peer_id_test.cpp
     tests/replay_window_test.cpp
+    tests/secret_test.cpp
+    tests/secret_wipe_test.cpp
     tests/seeded_keygen_test.cpp
     tests/sha256_test.cpp
     tests/sodium_util_test.cpp)
