@@ -43,7 +43,8 @@ bool EqualInConstantTime(std::span<const uint8_t> a, std::span<const uint8_t> b)
 
 } // namespace detail
 
-SecretBytes::SecretBytes(size_t size) : data_(size == 0 ? nullptr : new uint8_t[size]), size_(size) {}
+// Zeroed: bytes a fill leaves unwritten are zero, not what the heap block held before.
+SecretBytes::SecretBytes(size_t size) : data_(size == 0 ? nullptr : new uint8_t[size]()), size_(size) {}
 
 SecretBytes& SecretBytes::operator=(SecretBytes&& other) noexcept {
   if (this != &other) {
@@ -73,9 +74,14 @@ SecretBytes SecretBytes::CopyOf(std::span<const uint8_t> bytes) {
 }
 
 SecretBytes SecretBytes::Take(ByteVector&& bytes) {
-  SecretBytes value = CopyOf(bytes);
-  WipeWhole(bytes);
-  return value;
+  try {
+    SecretBytes value = CopyOf(bytes);
+    WipeWhole(bytes);
+    return value;
+  } catch (...) {
+    WipeWhole(bytes); // a failed allocation still leaves no secret in the caller's vector
+    throw;
+  }
 }
 
 SecretBytes SecretBytes::Copy() const {

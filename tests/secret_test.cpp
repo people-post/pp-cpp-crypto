@@ -124,8 +124,8 @@ TEST(SecretArrayTest, ItsOwnStorageHoldsNoByteOnceMovedFromOrDestroyed) {
   from = new (assigned) Key(*Key::CopyOf(secret));
   Key target = Key::Random();
   target = std::move(*from);
+  EXPECT_FALSE(Holds(assigned, secret)) << "move-assigned from"; // before the destructor, which would hide it
   from->~Key();
-  EXPECT_FALSE(Holds(assigned, secret)) << "move-assigned from";
 
   alignas(Key) unsigned char destroyed[sizeof(Key)];
   from = new (destroyed) Key(*Key::CopyOf(secret));
@@ -151,6 +151,22 @@ TEST(SecretBytesTest, EachWayInHoldsTheBytes) {
   const SecretBytes random = SecretBytes::Random(40);
   EXPECT_EQ(random.size(), 40u);
   EXPECT_FALSE(random == SecretBytes::Random(40));
+}
+
+TEST(SecretBytesTest, BytesAFillLeavesAreZeroNotAnOldBlocks) {
+  for (int round = 0; round < 8; ++round) {
+    {
+      const ByteVector freed_unwiped(40, kByte); // a block the allocator may hand out next
+    }
+    const auto filled = SecretBytes::Filled(40, [](std::span<uint8_t> out) {
+      out[0] = 1; // writes one byte of 40
+      return true;
+    });
+    ASSERT_TRUE(filled.has_value());
+    ByteVector expected(40, 0);
+    expected[0] = 1;
+    EXPECT_EQ(ByteVector(filled->View().begin(), filled->View().end()), expected) << "round " << round;
+  }
 }
 
 TEST(SecretBytesTest, ARefusedOrEmptyFillGivesNothing) {

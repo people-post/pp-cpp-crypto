@@ -22,7 +22,8 @@ Neither type has a default constructor. An all-zero `SecretArray<32>` looks like
 the state a caller reaches when a derivation is refused (`HkdfSha256` zeroes its output and returns false) and the
 caller drops the bool. So a value is made only by a call that fills it and says whether that worked:
 
-- **`Filled(fill)`** (`SecretBytes::Filled(size, fill)`): `fill` gets a span of exactly the size and returns `bool`.
+- **`Filled(fill)`** (`SecretBytes::Filled(size, fill)`): `fill` gets a zeroed span of exactly the size and returns
+  `bool`; a byte it leaves is zero, never what the heap held before.
   On true the result holds the bytes. On false the bytes are wiped and the result is `std::nullopt`, so a refused
   KDF never becomes a key. The span exists only inside `fill`: there is no writable accessor.
 

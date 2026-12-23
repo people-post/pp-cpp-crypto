@@ -68,8 +68,8 @@ public:
   ~SecretArray() { WipeBytes(bytes_); }
 
   /**
-   * The bytes `fill` writes into its span of N bytes. Nothing when `fill` returns false: what it wrote is wiped, so a
-   * refused derivation never becomes a key.
+   * The bytes `fill` writes into its span of N bytes, which starts zeroed. Nothing when `fill` returns false: what it
+   * wrote is wiped, so a refused derivation never becomes a key.
    */
   template <typename Fill>
     requires std::is_invocable_r_v<bool, Fill&, std::span<uint8_t, N>>
@@ -148,8 +148,8 @@ public:
   ~SecretBytes() { Reset(); }
 
   /**
-   * The `size` bytes `fill` writes into its span. Nothing when `fill` returns false (what it wrote is wiped) or when
-   * `size` is 0.
+   * The `size` bytes `fill` writes into its span, which starts zeroed (a byte it leaves is zero, never an old heap
+   * block's). Nothing when `fill` returns false (what it wrote is wiped) or when `size` is 0.
    */
   template <typename Fill>
     requires std::is_invocable_r_v<bool, Fill&, std::span<uint8_t>>
