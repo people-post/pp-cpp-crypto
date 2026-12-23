@@ -7,4 +7,4 @@ include(PpFetchPin)
 #      repo                 tag             used by
 pp_pin(pp-cpp-common        TAG v1.10.0)    # Error / Roe
 pp_pin(pp-cpp-third-party   TAG v1.0.0)     # tests: googletest
-pp_pin(pp-specs             TAG v1.0.0)     # tests: the frozen vectors (cmake/PpSpecs.cmake)
+pp_pin(pp-specs             TAG v1.12.0)    # tests: the frozen vectors (cmake/PpSpecs.cmake)
