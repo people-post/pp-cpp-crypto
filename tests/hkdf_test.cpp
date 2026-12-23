@@ -54,7 +54,11 @@ TEST(HkdfSha256Test, BytesAreLibsodiums) {
     const ByteVector ikm = Counting(0x22, input_size == 0 ? 1 : input_size);
     const ByteVector info = Counting(0x33, input_size);
     uint8_t prk[crypto_kdf_hkdf_sha256_KEYBYTES];
-    ASSERT_EQ(crypto_kdf_hkdf_sha256_extract(prk, salt.data(), salt.size(), ikm.data(), ikm.size()), 0);
+    // libsodium declares the salt pointer non-null even for an empty salt.
+    const uint8_t no_salt = 0;
+    ASSERT_EQ(
+        crypto_kdf_hkdf_sha256_extract(prk, salt.empty() ? &no_salt : salt.data(), salt.size(), ikm.data(), ikm.size()),
+        0);
     for (const size_t out_size : std::vector<size_t>{1, 16, 31, 32, 33, 64, 100, kHkdfSha256MaxOutBytes}) {
       ByteVector expected(out_size);
       ASSERT_EQ(crypto_kdf_hkdf_sha256_expand(expected.data(), expected.size(),
@@ -89,13 +93,22 @@ TEST(HkdfSha256Test, RefusesAnEmptyOrTooLongOutput) {
   EXPECT_EQ(too_long, ByteVector(kHkdfSha256MaxOutBytes + 1, 0)) << "a refused output is zeroed";
 }
 
+TEST(HkdfSha256Test, RefusesAnEmptyIkm) {
+  std::array<uint8_t, 32> out{};
+  out.fill(0xaa);
+  EXPECT_FALSE(HkdfSha256(Counting(0, 13), {}, Counting(0xf0, 10), out));
+  EXPECT_EQ(out, (std::array<uint8_t, 32>{})) << "a refused output is zeroed";
+  EXPECT_TRUE(HkdfSha256({}, ByteVector(1, 0), {}, out)) << "one byte is a secret, if a poor one";
+}
+
 TEST(HkdfSha256Test, RefusesAnOutputThatOverlapsAnInput) {
   ByteVector buffer = Counting(0, 96);
   const std::span<uint8_t> all(buffer);
   const std::span<uint8_t> out = all.subspan(32, 32);
-  EXPECT_FALSE(HkdfSha256(all.subspan(0, 33), {}, {}, out)) << "salt runs into out";
+  const std::span<uint8_t> ikm = all.subspan(64, 8);
+  EXPECT_FALSE(HkdfSha256(all.subspan(0, 33), ikm, {}, out)) << "salt runs into out";
   EXPECT_FALSE(HkdfSha256({}, all.subspan(63, 10), {}, out)) << "ikm starts inside out";
-  EXPECT_FALSE(HkdfSha256({}, {}, all.subspan(40, 4), out)) << "info inside out";
+  EXPECT_FALSE(HkdfSha256({}, ikm, all.subspan(40, 4), out)) << "info inside out";
   EXPECT_EQ(ByteVector(out.begin(), out.end()), ByteVector(32, 0)) << "a refused output is zeroed";
   EXPECT_TRUE(HkdfSha256(all.subspan(0, 32), all.subspan(64, 32), {}, out)) << "touching is not overlapping";
 }
