@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-crypto VERSION 2.2.0 LANGUAGES C CXX)
+project(pp-cpp-crypto VERSION 2.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -100,6 +100,7 @@ endif()
 add_library(pp_crypto STATIC
   src/AlgId.cpp
   src/Aead.cpp
+  src/Hkdf.cpp
   src/Hmac.cpp
   src/SodiumUtil.cpp
   src/MlDsa.cpp
@@ -142,6 +143,7 @@ if(PP_CRYPTO_BUILD_TESTS)
     tests/aead_test.cpp
     tests/alg_id_test.cpp
     tests/alg_id_vectors_test.cpp
+    tests/hkdf_test.cpp
     tests/hmac_test.cpp
     tests/ml_dsa_test.cpp
     tests/ml_kem_test.cpp
@@ -160,5 +162,7 @@ if(PP_CRYPTO_BUILD_TESTS)
     GTest::gtest
     GTest::gtest_main)
   include(GoogleTest)
-  gtest_discover_tests(pp_crypto_test)
+  # PRE_TEST: CMake 4.4 leaves TEST_TARGET out of POST_BUILD discovery, so two test targets in one directory would
+  # write the same discovery file.
+  gtest_discover_tests(pp_crypto_test DISCOVERY_MODE PRE_TEST)
 endif()
