@@ -17,8 +17,9 @@ inline constexpr size_t kHkdfSha256MaxOutBytes = 255 * 32;
  * The caller owns `out`, so a key can live in a std::array the caller wipes, with no copy on the heap. False, with
  * `out` zeroed, when `ikm` is empty (a key from no secret is one anyone can compute: a caller's bug, not a use), when
  * `out` is empty or longer than kHkdfSha256MaxOutBytes, or when it overlaps `salt`, `ikm` or `info` (the inputs are
- * read while `out` is written, so an overlap is refused rather than read half written). The pseudorandom key, each
- * expand block and the HMAC state are wiped before it returns.
+ * read while `out` is written, so an overlap is refused rather than read half written). The buffers it holds (the
+ * pseudorandom key, each expand block and the HMAC state) are wiped before it returns; BoringSSL's own stack frames
+ * are not (HMAC_Init_ex leaves padded copies of the key on its stack).
  */
 bool HkdfSha256(std::span<const uint8_t> salt, std::span<const uint8_t> ikm, std::span<const uint8_t> info,
                 std::span<uint8_t> out);
