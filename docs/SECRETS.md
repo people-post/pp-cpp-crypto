@@ -72,9 +72,14 @@ What neither does:
 ## Order of work
 
 1. This note and the two types.
-2. **This library's own holders**, with no change for anyone pinning it. A function that takes or returns key bytes
-   gets an overload that takes `View()` or returns through `Filled`. The old signatures stay. Each step is a minor
+2. **This library's own holders**, with no change for anyone pinning it. The old signatures stay. Each step is a minor
    release.
+   - A call that only takes key bytes gets an overload that takes `View()`: `MlDsa::Sign(span, span)`. The
+     AEAD's `SealInto` and `OpenInto` take the key as a span already.
+   - A call that gives key bytes back gets a new call named for it, ending in `Secret`, whose result is filled through
+     `Filled`: `MlKem::GenerateSecretKeyPair`, `EncapsulateSecret`, `DecapsulateSecret`. No call's result type
+     changes with the form of its arguments, so moving a key to `SecretBytes` cannot turn an old call into another
+     without its name changing too.
 3. **Libraries above**, one at a time and each at its own pin. A public field or call that carries key bytes gets a
    new member or call beside the old one. The old one is deprecated by doc comment and removed at that library's
    next major.

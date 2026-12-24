@@ -5,6 +5,8 @@
 #include "common/Error.h"
 
 #include <cstddef>
+#include <cstdint>
+#include <span>
 
 namespace pp::crypto {
 
@@ -27,6 +29,11 @@ public:
   static Roe<MlDsaKeyPair> GenerateKeyPairFromSeed(const ByteVector& seed);
   /** Randomized ML-DSA.Sign; empty ctx allowed. */
   static Roe<ByteVector> Sign(const ByteVector& secret_key, const ByteVector& message);
+  /**
+   * Sign from a secret key's View() (docs/SECRETS.md: SecretBytes), with no copy of the key; the signature is the same
+   * kind as above. The key must be kMlDsa65SecretKeyBytes long.
+   */
+  static Roe<ByteVector> Sign(std::span<const uint8_t> secret_key, std::span<const uint8_t> message);
   static Roe<bool> Verify(const ByteVector& public_key, const ByteVector& message, const ByteVector& signature);
 };
 
