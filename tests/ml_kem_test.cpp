@@ -1,4 +1,5 @@
 #include "crypto/MlKem.h"
+#include "crypto/Secret.h"
 
 #include <gtest/gtest.h>
 
@@ -55,8 +56,9 @@ TEST(MlKemTest, SecretCallsMatchThePlainOnes) {
   ASSERT_TRUE(static_cast<bool>(decap));
   EXPECT_TRUE(*decap == encap->shared_secret);
 
-  const ByteVector private_copy(keys->private_key.View().begin(), keys->private_key.View().end());
+  ByteVector private_copy(keys->private_key.View().begin(), keys->private_key.View().end());
   auto plain = MlKem::Decapsulate(private_copy, encap->ciphertext);
+  WipeWhole(private_copy);
   ASSERT_TRUE(static_cast<bool>(plain));
   EXPECT_TRUE(
       std::equal(plain->begin(), plain->end(), encap->shared_secret.View().begin(), encap->shared_secret.View().end()));
