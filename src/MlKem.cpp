@@ -62,4 +62,51 @@ Roe<ByteVector> MlKem::Decapsulate(const ByteVector& private_key, const ByteVect
   return shared_secret;
 }
 
+Roe<MlKemSecretKeyPair> MlKem::GenerateSecretKeyPair() {
+  EnsureSodiumInit();
+  ByteVector public_key(kMlKem768PublicKeyBytes);
+  auto private_key = SecretBytes::Filled(kMlKem768PrivateKeyBytes, [&](std::span<uint8_t> out) {
+    return mlkem_keypair(public_key.data(), out.data()) == 0;
+  });
+  if (!private_key) {
+    return Error("ML-KEM-768 keygen failed");
+  }
+  return MlKemSecretKeyPair{std::move(public_key), std::move(*private_key)};
+}
+
+Roe<MlKemSecretEncap> MlKem::EncapsulateSecret(std::span<const uint8_t> peer_public_key) {
+  if (peer_public_key.size() != kMlKem768PublicKeyBytes) {
+    return Error("Invalid ML-KEM-768 public key size");
+  }
+  EnsureSodiumInit();
+  ByteVector ciphertext(kMlKem768CiphertextBytes);
+  auto shared_secret =
+      SecretArray<kMlKem768SharedSecretBytes>::Filled([&](std::span<uint8_t, kMlKem768SharedSecretBytes> out) {
+        return mlkem_enc(ciphertext.data(), out.data(), peer_public_key.data()) == 0;
+      });
+  if (!shared_secret) {
+    return Error("ML-KEM-768 encapsulation failed");
+  }
+  return MlKemSecretEncap{std::move(*shared_secret), std::move(ciphertext)};
+}
+
+Roe<SecretArray<kMlKem768SharedSecretBytes>> MlKem::DecapsulateSecret(std::span<const uint8_t> private_key,
+                                                                      std::span<const uint8_t> ciphertext) {
+  if (private_key.size() != kMlKem768PrivateKeyBytes) {
+    return Error("Invalid ML-KEM-768 private key size");
+  }
+  if (ciphertext.size() != kMlKem768CiphertextBytes) {
+    return Error("Invalid ML-KEM-768 ciphertext size");
+  }
+  EnsureSodiumInit();
+  auto shared_secret =
+      SecretArray<kMlKem768SharedSecretBytes>::Filled([&](std::span<uint8_t, kMlKem768SharedSecretBytes> out) {
+        return mlkem_dec(out.data(), ciphertext.data(), private_key.data()) == 0;
+      });
+  if (!shared_secret) {
+    return Error("ML-KEM-768 decapsulation failed");
+  }
+  return std::move(*shared_secret);
+}
+
 } // namespace pp::crypto

@@ -32,6 +32,10 @@ Roe<MlDsaKeyPair> MlDsa::GenerateKeyPairFromSeed(const ByteVector& seed) {
 }
 
 Roe<ByteVector> MlDsa::Sign(const ByteVector& secret_key, const ByteVector& message) {
+  return Sign(std::span<const uint8_t>(secret_key), std::span<const uint8_t>(message));
+}
+
+Roe<ByteVector> MlDsa::Sign(std::span<const uint8_t> secret_key, std::span<const uint8_t> message) {
   if (secret_key.size() != kMlDsa65SecretKeyBytes) {
     return Error("Invalid ML-DSA-65 secret key size");
   }

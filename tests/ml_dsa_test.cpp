@@ -1,4 +1,5 @@
 #include "crypto/MlDsa.h"
+#include "crypto/Secret.h"
 
 #include <gtest/gtest.h>
 
@@ -44,6 +45,27 @@ TEST(MlDsaTest, SeededKeygenIsDeterministic) {
   EXPECT_TRUE(*ok);
 
   EXPECT_FALSE(static_cast<bool>(MlDsa::GenerateKeyPairFromSeed(ByteVector(16, 1))));
+}
+
+// Signing from a secret key's View() (docs/SECRETS.md) gives a signature the public key verifies.
+TEST(MlDsaTest, SignsFromASecretKeysView) {
+  auto keys = MlDsa::GenerateKeyPair();
+  ASSERT_TRUE(static_cast<bool>(keys));
+  const SecretBytes secret = SecretBytes::CopyOf(keys->secret_key);
+  const ByteVector msg = {'v', 'i', 'e', 'w'};
+
+  auto sig = MlDsa::Sign(secret.View(), msg);
+  ASSERT_TRUE(static_cast<bool>(sig));
+  EXPECT_EQ(sig->size(), kMlDsa65SignatureBytes);
+  auto ok = MlDsa::Verify(keys->public_key, msg, *sig);
+  ASSERT_TRUE(static_cast<bool>(ok));
+  EXPECT_TRUE(*ok);
+
+  EXPECT_FALSE(static_cast<bool>(MlDsa::Sign(secret.View().first(kMlDsa65SecretKeyBytes - 1), msg)));
+  SecretBytes moved = SecretBytes::CopyOf(keys->secret_key);
+  SecretBytes taken = std::move(moved);
+  EXPECT_FALSE(static_cast<bool>(MlDsa::Sign(moved.View(), msg))) << "a moved-from key is unset, and refused";
+  EXPECT_TRUE(static_cast<bool>(MlDsa::Sign(taken.View(), msg)));
 }
 
 } // namespace
